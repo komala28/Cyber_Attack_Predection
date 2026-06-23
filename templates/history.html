@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-primary mb-0">Prediction History</h3>
+        <form method="POST" action="{{ url_for('clear_history') }}">
+            <button type="submit" class="btn btn-danger">Clear History</button>
+        </form>
+    </div>
+
+    {% if rows %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Sender</th>
+                        <th>Receiver</th>
+                        <th>Prediction</th>
+                        <th>Severity</th>
+                        <th>Where</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td>{{ row.sender_name }}</td>
+                        <td>{{ row.receiver_name }}</td>
+                        <td><span class="badge bg-info">{{ row.prediction }}</span></td>
+                        <td><span class="badge bg-warning text-dark">{{ row.severity }}</span></td>
+                        <td>{{ row.where_text }}</td>
+                        <td>{{ row.created_at }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="7">
+                            <strong>Sender Message:</strong> {{ row.sender_message }}<br>
+                            <strong>Receiver Message:</strong> {{ row.receiver_message }}<br>
+                            <strong>Possible Attacker:</strong> {{ row.possible_attacker }}<br>
+                            <strong>Target:</strong> {{ row.target }}<br>
+                            <strong>Full Analysis:</strong><br>
+                            <pre class="mb-0">{{ row.full_analysis }}</pre>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted mb-0">No history available.</p>
+    {% endif %}
+</div>
+{% endblock %}

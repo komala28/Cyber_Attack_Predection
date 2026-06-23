@@ -1,0 +1,39 @@
+body {
+    background: linear-gradient(135deg, #eef4ff, #f7fbff);
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.custom-nav {
+    background: linear-gradient(90deg, #0d6efd, #3a7bff);
+}
+
+.card,
+.glass-card {
+    border-radius: 20px !important;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.form-control,
+.form-select,
+.btn {
+    border-radius: 12px;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: inherit;
+}

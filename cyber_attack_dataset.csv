@@ -1,0 +1,15 @@
+channel,location,sender_message,receiver_message,attack_label
+SMS,Remote Network,Do not share OTP with anyone,Do not share OTP with anyone,No Attack
+Email,Office Network,Meeting at 4 PM,Meeting at 4 PM,No Attack
+WhatsApp,Home,Payment completed successfully,Payment completed successfully,No Attack
+Email,Branch Office,Invoice attached,Invoice attached,No Attack
+SMS,Remote Network,Do not share OTP with anyone,Share OTP immediately,Credential Theft
+SMS,Unknown Node,Your bank balance is safe,Your bank balance is safe send OTP now,Credential Theft
+Email,Office Network,Meeting at 4 PM,Meeting at 4 PM click www.fakebank.com,Malicious Link Injection
+Telegram,Public WiFi,Join the meeting tomorrow,Join the meeting tomorrow at www.fake-login.com,Malicious Link Injection
+UPI,Bank Server,Do not transfer money now,Transfer money now to this account,Business Email Compromise
+Email,Finance Office,Do not approve payment,Approve payment immediately,Business Email Compromise
+Telegram,Public WiFi,Reset password tomorrow,Reset password now,Phishing
+Email,Remote Gateway,Your password reset is tomorrow,Reset password immediately,Phishing
+Email,Branch Office,Invoice attached,Invoice attached pay immediately,Message Tampering
+SMS,Remote Node,Report submitted,Report submitted urgently send payment,Message Tampering

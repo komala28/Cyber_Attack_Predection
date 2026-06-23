@@ -1,0 +1,1 @@
+1. pip install -r requirements.txt\n2. Run the notebook cells to save the model\n3. Run: python gradio_app.py\n

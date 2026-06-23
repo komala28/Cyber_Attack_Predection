@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+            <h3 class="fw-bold text-primary mb-3">Cyber Attack Prediction Dashboard</h3>
+            <p class="text-muted">Enter sender and receiver communication details to predict whether a cyber attack occurred.</p>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Sender Name</label>
+                    <input type="text" name="sender_name" class="form-control" value="{{ form_data.sender_name }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Receiver Name</label>
+                    <input type="text" name="receiver_name" class="form-control" value="{{ form_data.receiver_name }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Sender Message</label>
+                    <textarea name="sender_message" class="form-control" rows="4">{{ form_data.sender_message }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Receiver Message</label>
+                    <textarea name="receiver_message" class="form-control" rows="4">{{ form_data.receiver_message }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Channel</label>
+                    <select name="channel" class="form-select">
+                        {% for opt in ["SMS", "Email", "WhatsApp", "UPI", "Telegram", "Other"] %}
+                            <option value="{{ opt }}" {% if form_data.channel == opt %}selected{% endif %}>{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control" value="{{ form_data.location }}">
+                </div>
+
+                <button type="submit" class="btn btn-primary px-4">Predict</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+            <h3 class="fw-bold text-success mb-3">Prediction Result</h3>
+
+            {% if result %}
+                <div class="mb-3">
+                    <label class="fw-semibold">Prediction</label>
+                    <div class="alert alert-info">{{ result.prediction }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-semibold">Severity</label>
+                    <div class="alert alert-warning">{{ result.severity }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-semibold">Possible Attacker</label>
+                    <div class="alert alert-secondary">{{ result.possible_attacker }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-semibold">Target</label>
+                    <div class="alert alert-light border">{{ result.target }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-semibold">Where</label>
+                    <div class="alert alert-light border">{{ result.where_text }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-semibold">Full Analysis</label>
+                    <textarea class="form-control" rows="8" readonly>{{ result.full_analysis }}</textarea>
+                </div>
+            {% else %}
+                <div class="text-muted">No prediction yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
