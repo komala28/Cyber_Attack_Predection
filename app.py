@@ -13,7 +13,13 @@ from flask import (
 from werkzeug.security import generate_password_hash, check_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "app.db")
+
+# Use /tmp for database on Vercel (serverless), otherwise use local directory
+if os.environ.get('VERCEL'):
+    DB_PATH = "/tmp/app.db"
+else:
+    DB_PATH = os.path.join(BASE_DIR, "app.db")
+
 MODEL_PATH = os.path.join(BASE_DIR, "cyber_attack_model.joblib")
 
 app = Flask(__name__)
@@ -169,10 +175,13 @@ def infer_severity(attack_label: str) -> str:
 def load_model():
     if not os.path.exists(MODEL_PATH):
         raise FileNotFoundError(
-            f"Model file '{MODEL_PATH}' not found. Run train.py first."
+            f"Model file '{MODEL_PATH}' not found. Please ensure cyber_attack_model.joblib exists in the project root."
         )
 
-    model = joblib.load(MODEL_PATH)
+    try:
+        model = joblib.load(MODEL_PATH)
+    except Exception as e:
+        raise ValueError(f"Failed to load model: {str(e)}")
 
     if not hasattr(model, "predict"):
         raise ValueError("Loaded object is not a valid trained model.")
@@ -363,18 +372,18 @@ def dashboard():
     }
 
     if request.method == "POST":
-        form_data["sender_name"] = request.form.get("sender_name", "").strip()
-        form_data["receiver_name"] = request.form.get("receiver_name", "").strip()
-        form_data["sender_message"] = request.form.get("sender_message", "").strip()
-        form_data["receiver_message"] = request.form.get("receiver_message", "").strip()
-        form_data["channel"] = request.form.get("channel", "").strip()
-        form_data["location"] = request.form.get("location", "").strip()
-
-        if not all(form_data.values()):
-            flash("All fields are required.", "danger")
-            return render_template("dashboard.html", result=result, form_data=form_data)
-
         try:
+            form_data["sender_name"] = request.form.get("sender_name", "").strip()
+            form_data["receiver_name"] = request.form.get("receiver_name", "").strip()
+            form_data["sender_message"] = request.form.get("sender_message", "").strip()
+            form_data["receiver_message"] = request.form.get("receiver_message", "").strip()
+            form_data["channel"] = request.form.get("channel", "").strip()
+            form_data["location"] = request.form.get("location", "").strip()
+
+            if not all(form_data.values()):
+                flash("All fields are required.", "danger")
+                return render_template("dashboard.html", result=result, form_data=form_data)
+
             model = load_model()
             result = predict_attack(
                 model=model,
@@ -413,8 +422,14 @@ def dashboard():
 
             flash("Prediction completed successfully.", "success")
 
-        except Exception as e:
+        except FileNotFoundError as e:
+            flash(f"Model error: {str(e)}", "danger")
+        except ValueError as e:
             flash(f"Prediction failed: {str(e)}", "danger")
+        except Exception as e:
+            flash(f"Error: {str(e)}", "danger")
+            import traceback
+            traceback.print_exc()
 
     return render_template("dashboard.html", result=result, form_data=form_data)
 
