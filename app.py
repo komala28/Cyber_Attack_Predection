@@ -20,6 +20,9 @@ if os.environ.get('VERCEL'):
 else:
     DB_PATH = os.path.join(BASE_DIR, "app.db")
 
+DB_DIR = os.path.dirname(DB_PATH)
+os.makedirs(DB_DIR, exist_ok=True)
+
 MODEL_PATH = os.path.join(BASE_DIR, "cyber_attack_model.joblib")
 
 app = Flask(__name__)
@@ -464,7 +467,8 @@ def logout():
     return redirect(url_for("login"))
 
 
+with app.app_context():
+    init_db()
+
 if __name__ == "__main__":
-    with app.app_context():
-        init_db()
     app.run(debug=True) 
