@@ -1,3 +1,5 @@
+flask
+werkzeug
 pandas
 numpy
 scikit-learn
